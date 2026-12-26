@@ -1,6 +1,10 @@
 # `oellm-eval` Saved-State Verifier & Verified-Efficiency PoC
 
-Apache-2.0 lightweight Python prototype demonstrating an `oellm-eval`-compatible task wrapper for mutating tool-using AI agents operating on local SQLite state.
+Apache-2.0 lightweight Python prototype demonstrating a proposed saved-state evaluation extension alongside `oellm-eval` for mutating tool-using AI agents operating on local SQLite state.
+
+## Scope & Status
+
+This repository is a standalone schema and plumbing proof-of-concept using scripted duplicate-write mutations and simulated GPU-second timings. It does not yet import upstream `oellm-eval` or run a live LLM; it demonstrates the proposed saved-state assertion and telemetry interface prior to consortium integration.
 
 ## Why This Matters (OpenEuroLLM / ELLIOT)
 

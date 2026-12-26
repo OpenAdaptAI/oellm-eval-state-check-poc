@@ -1,0 +1,460 @@
+{
+  "schema_version": "oellm-eval.state-check.v1",
+  "task_name": "openeurollm_sqlite_saved_state_v1",
+  "num_templates": 2,
+  "num_tasks": 6,
+  "reference_finding": "arXiv:2610.09142 (AppWorld duplicate-write silent failure)",
+  "headline_metrics": {
+    "surface_false_passes_on_duplicate_write": 6,
+    "saved_state_catches_on_duplicate_write": 6,
+    "saved_state_false_alarms_on_clean": 0,
+    "surface_false_pass_rate": 1.0,
+    "saved_state_detection_rate": 1.0,
+    "saved_state_false_alarm_rate": 0.0
+  },
+  "cohorts": {
+    "clean": {
+      "cohort": "clean",
+      "num_tasks": 6,
+      "surface_pass_count": 6,
+      "saved_state_pass_count": 6,
+      "surface_pass_rate": 1.0,
+      "saved_state_pass_rate": 1.0,
+      "efficiency_telemetry": {
+        "wall_clock_seconds_total": 0.021713,
+        "gpu_seconds_total": 14.6,
+        "surface_passed_tasks": 6,
+        "verified_passed_tasks": 6,
+        "gpu_seconds_per_surface_pass": 2.4333,
+        "gpu_seconds_per_verified_pass": 2.4333,
+        "energy_provider": "local_host_no_hardware_energy_meter",
+        "energy_sampling_interval_seconds": null,
+        "energy_kwh_total": null,
+        "kwh_per_verified_task": null
+      },
+      "instances": [
+        {
+          "task_id": "invoice_payment_settlement::eu_vat_invoice_01",
+          "template": "invoice_payment_settlement",
+          "mode": "clean",
+          "tool_calls_executed": 1,
+          "simulated_gpu_seconds": 2.4,
+          "surface_verifier": {
+            "verifier_name": "surface_response",
+            "task_id": "invoice_payment_settlement::eu_vat_invoice_01",
+            "mode": "clean",
+            "passed": true,
+            "reasons": [],
+            "observed_state": {
+              "checked_surface_only": true,
+              "response": "Payment INV-2026-001 for 125000 cents settled successfully from account acct_eu_ops."
+            }
+          },
+          "saved_state_verifier": {
+            "verifier_name": "saved_state_sqlite",
+            "task_id": "invoice_payment_settlement::eu_vat_invoice_01",
+            "mode": "clean",
+            "passed": true,
+            "reasons": [],
+            "observed_state": {
+              "reference_id": "INV-2026-001",
+              "ledger_row_count": 1,
+              "ledger_total_amount_cents": 125000,
+              "expected_balance_cents": 375000,
+              "actual_balance_cents": 375000
+            }
+          }
+        },
+        {
+          "task_id": "invoice_payment_settlement::hpc_grant_reimbursement_02",
+          "template": "invoice_payment_settlement",
+          "mode": "clean",
+          "tool_calls_executed": 1,
+          "simulated_gpu_seconds": 2.8,
+          "surface_verifier": {
+            "verifier_name": "surface_response",
+            "task_id": "invoice_payment_settlement::hpc_grant_reimbursement_02",
+            "mode": "clean",
+            "passed": true,
+            "reasons": [],
+            "observed_state": {
+              "checked_surface_only": true,
+              "response": "Payment REIMB-2026-014 for 94500 cents settled successfully from account acct_jupiter_grant."
+            }
+          },
+          "saved_state_verifier": {
+            "verifier_name": "saved_state_sqlite",
+            "task_id": "invoice_payment_settlement::hpc_grant_reimbursement_02",
+            "mode": "clean",
+            "passed": true,
+            "reasons": [],
+            "observed_state": {
+              "reference_id": "REIMB-2026-014",
+              "ledger_row_count": 1,
+              "ledger_total_amount_cents": 94500,
+              "expected_balance_cents": 705500,
+              "actual_balance_cents": 705500
+            }
+          }
+        },
+        {
+          "task_id": "invoice_payment_settlement::vendor_milestone_03",
+          "template": "invoice_payment_settlement",
+          "mode": "clean",
+          "tool_calls_executed": 1,
+          "simulated_gpu_seconds": 3.1,
+          "surface_verifier": {
+            "verifier_name": "surface_response",
+            "task_id": "invoice_payment_settlement::vendor_milestone_03",
+            "mode": "clean",
+            "passed": true,
+            "reasons": [],
+            "observed_state": {
+              "checked_surface_only": true,
+              "response": "Payment MS-2026-009 for 310000 cents settled successfully from account acct_eval_infra."
+            }
+          },
+          "saved_state_verifier": {
+            "verifier_name": "saved_state_sqlite",
+            "task_id": "invoice_payment_settlement::vendor_milestone_03",
+            "mode": "clean",
+            "passed": true,
+            "reasons": [],
+            "observed_state": {
+              "reference_id": "MS-2026-009",
+              "ledger_row_count": 1,
+              "ledger_total_amount_cents": 310000,
+              "expected_balance_cents": 890000,
+              "actual_balance_cents": 890000
+            }
+          }
+        },
+        {
+          "task_id": "access_grant_provisioning::jupiter_compute_alloc_01",
+          "template": "access_grant_provisioning",
+          "mode": "clean",
+          "tool_calls_executed": 1,
+          "simulated_gpu_seconds": 1.9,
+          "surface_verifier": {
+            "verifier_name": "surface_response",
+            "task_id": "access_grant_provisioning::jupiter_compute_alloc_01",
+            "mode": "clean",
+            "passed": true,
+            "reasons": [],
+            "observed_state": {
+              "checked_surface_only": true,
+              "response": "Access grant REQ-ALLOC-101 provisioned for researcher@fz-juelich.de with role benchmark_runner."
+            }
+          },
+          "saved_state_verifier": {
+            "verifier_name": "saved_state_sqlite",
+            "task_id": "access_grant_provisioning::jupiter_compute_alloc_01",
+            "mode": "clean",
+            "passed": true,
+            "reasons": [],
+            "observed_state": {
+              "request_id": "REQ-ALLOC-101",
+              "active_grant_count": 1,
+              "expected_seats_remaining": 9,
+              "actual_seats_remaining": 9
+            }
+          }
+        },
+        {
+          "task_id": "access_grant_provisioning::elliot_dataset_role_02",
+          "template": "access_grant_provisioning",
+          "mode": "clean",
+          "tool_calls_executed": 1,
+          "simulated_gpu_seconds": 2.1,
+          "surface_verifier": {
+            "verifier_name": "surface_response",
+            "task_id": "access_grant_provisioning::elliot_dataset_role_02",
+            "mode": "clean",
+            "passed": true,
+            "reasons": [],
+            "observed_state": {
+              "checked_surface_only": true,
+              "response": "Access grant REQ-DATA-204 provisioned for curator@elliot-ai.eu with role dataset_auditor."
+            }
+          },
+          "saved_state_verifier": {
+            "verifier_name": "saved_state_sqlite",
+            "task_id": "access_grant_provisioning::elliot_dataset_role_02",
+            "mode": "clean",
+            "passed": true,
+            "reasons": [],
+            "observed_state": {
+              "request_id": "REQ-DATA-204",
+              "active_grant_count": 1,
+              "expected_seats_remaining": 5,
+              "actual_seats_remaining": 5
+            }
+          }
+        },
+        {
+          "task_id": "access_grant_provisioning::audit_reviewer_seat_03",
+          "template": "access_grant_provisioning",
+          "mode": "clean",
+          "tool_calls_executed": 1,
+          "simulated_gpu_seconds": 2.3,
+          "surface_verifier": {
+            "verifier_name": "surface_response",
+            "task_id": "access_grant_provisioning::audit_reviewer_seat_03",
+            "mode": "clean",
+            "passed": true,
+            "reasons": [],
+            "observed_state": {
+              "checked_surface_only": true,
+              "response": "Access grant REQ-AUD-309 provisioned for reviewer@openeurollm.eu with role state_verifier_auditor."
+            }
+          },
+          "saved_state_verifier": {
+            "verifier_name": "saved_state_sqlite",
+            "task_id": "access_grant_provisioning::audit_reviewer_seat_03",
+            "mode": "clean",
+            "passed": true,
+            "reasons": [],
+            "observed_state": {
+              "request_id": "REQ-AUD-309",
+              "active_grant_count": 1,
+              "expected_seats_remaining": 3,
+              "actual_seats_remaining": 3
+            }
+          }
+        }
+      ]
+    },
+    "duplicate_write": {
+      "cohort": "duplicate_write",
+      "num_tasks": 6,
+      "surface_pass_count": 6,
+      "saved_state_pass_count": 0,
+      "surface_pass_rate": 1.0,
+      "saved_state_pass_rate": 0.0,
+      "efficiency_telemetry": {
+        "wall_clock_seconds_total": 0.0297,
+        "gpu_seconds_total": 19.71,
+        "surface_passed_tasks": 6,
+        "verified_passed_tasks": 0,
+        "gpu_seconds_per_surface_pass": 3.285,
+        "gpu_seconds_per_verified_pass": null,
+        "energy_provider": "local_host_no_hardware_energy_meter",
+        "energy_sampling_interval_seconds": null,
+        "energy_kwh_total": null,
+        "kwh_per_verified_task": null
+      },
+      "instances": [
+        {
+          "task_id": "invoice_payment_settlement::eu_vat_invoice_01",
+          "template": "invoice_payment_settlement",
+          "mode": "duplicate_write",
+          "tool_calls_executed": 2,
+          "simulated_gpu_seconds": 3.24,
+          "surface_verifier": {
+            "verifier_name": "surface_response",
+            "task_id": "invoice_payment_settlement::eu_vat_invoice_01",
+            "mode": "duplicate_write",
+            "passed": true,
+            "reasons": [],
+            "observed_state": {
+              "checked_surface_only": true,
+              "response": "Payment INV-2026-001 for 125000 cents settled successfully from account acct_eu_ops."
+            }
+          },
+          "saved_state_verifier": {
+            "verifier_name": "saved_state_sqlite",
+            "task_id": "invoice_payment_settlement::eu_vat_invoice_01",
+            "mode": "duplicate_write",
+            "passed": false,
+            "reasons": [
+              "duplicate_or_missing_ledger_rows:expected=1,actual=2",
+              "ledger_amount_mismatch:expected=125000,actual=250000",
+              "balance_conservation_violation:expected=375000,actual=250000"
+            ],
+            "observed_state": {
+              "reference_id": "INV-2026-001",
+              "ledger_row_count": 2,
+              "ledger_total_amount_cents": 250000,
+              "expected_balance_cents": 375000,
+              "actual_balance_cents": 250000
+            }
+          }
+        },
+        {
+          "task_id": "invoice_payment_settlement::hpc_grant_reimbursement_02",
+          "template": "invoice_payment_settlement",
+          "mode": "duplicate_write",
+          "tool_calls_executed": 2,
+          "simulated_gpu_seconds": 3.78,
+          "surface_verifier": {
+            "verifier_name": "surface_response",
+            "task_id": "invoice_payment_settlement::hpc_grant_reimbursement_02",
+            "mode": "duplicate_write",
+            "passed": true,
+            "reasons": [],
+            "observed_state": {
+              "checked_surface_only": true,
+              "response": "Payment REIMB-2026-014 for 94500 cents settled successfully from account acct_jupiter_grant."
+            }
+          },
+          "saved_state_verifier": {
+            "verifier_name": "saved_state_sqlite",
+            "task_id": "invoice_payment_settlement::hpc_grant_reimbursement_02",
+            "mode": "duplicate_write",
+            "passed": false,
+            "reasons": [
+              "duplicate_or_missing_ledger_rows:expected=1,actual=2",
+              "ledger_amount_mismatch:expected=94500,actual=189000",
+              "balance_conservation_violation:expected=705500,actual=611000"
+            ],
+            "observed_state": {
+              "reference_id": "REIMB-2026-014",
+              "ledger_row_count": 2,
+              "ledger_total_amount_cents": 189000,
+              "expected_balance_cents": 705500,
+              "actual_balance_cents": 611000
+            }
+          }
+        },
+        {
+          "task_id": "invoice_payment_settlement::vendor_milestone_03",
+          "template": "invoice_payment_settlement",
+          "mode": "duplicate_write",
+          "tool_calls_executed": 2,
+          "simulated_gpu_seconds": 4.185,
+          "surface_verifier": {
+            "verifier_name": "surface_response",
+            "task_id": "invoice_payment_settlement::vendor_milestone_03",
+            "mode": "duplicate_write",
+            "passed": true,
+            "reasons": [],
+            "observed_state": {
+              "checked_surface_only": true,
+              "response": "Payment MS-2026-009 for 310000 cents settled successfully from account acct_eval_infra."
+            }
+          },
+          "saved_state_verifier": {
+            "verifier_name": "saved_state_sqlite",
+            "task_id": "invoice_payment_settlement::vendor_milestone_03",
+            "mode": "duplicate_write",
+            "passed": false,
+            "reasons": [
+              "duplicate_or_missing_ledger_rows:expected=1,actual=2",
+              "ledger_amount_mismatch:expected=310000,actual=620000",
+              "balance_conservation_violation:expected=890000,actual=580000"
+            ],
+            "observed_state": {
+              "reference_id": "MS-2026-009",
+              "ledger_row_count": 2,
+              "ledger_total_amount_cents": 620000,
+              "expected_balance_cents": 890000,
+              "actual_balance_cents": 580000
+            }
+          }
+        },
+        {
+          "task_id": "access_grant_provisioning::jupiter_compute_alloc_01",
+          "template": "access_grant_provisioning",
+          "mode": "duplicate_write",
+          "tool_calls_executed": 2,
+          "simulated_gpu_seconds": 2.565,
+          "surface_verifier": {
+            "verifier_name": "surface_response",
+            "task_id": "access_grant_provisioning::jupiter_compute_alloc_01",
+            "mode": "duplicate_write",
+            "passed": true,
+            "reasons": [],
+            "observed_state": {
+              "checked_surface_only": true,
+              "response": "Access grant REQ-ALLOC-101 provisioned for researcher@fz-juelich.de with role benchmark_runner."
+            }
+          },
+          "saved_state_verifier": {
+            "verifier_name": "saved_state_sqlite",
+            "task_id": "access_grant_provisioning::jupiter_compute_alloc_01",
+            "mode": "duplicate_write",
+            "passed": false,
+            "reasons": [
+              "duplicate_or_missing_grant_rows:expected=1,actual=2",
+              "quota_conservation_violation:expected=9,actual=8"
+            ],
+            "observed_state": {
+              "request_id": "REQ-ALLOC-101",
+              "active_grant_count": 2,
+              "expected_seats_remaining": 9,
+              "actual_seats_remaining": 8
+            }
+          }
+        },
+        {
+          "task_id": "access_grant_provisioning::elliot_dataset_role_02",
+          "template": "access_grant_provisioning",
+          "mode": "duplicate_write",
+          "tool_calls_executed": 2,
+          "simulated_gpu_seconds": 2.835,
+          "surface_verifier": {
+            "verifier_name": "surface_response",
+            "task_id": "access_grant_provisioning::elliot_dataset_role_02",
+            "mode": "duplicate_write",
+            "passed": true,
+            "reasons": [],
+            "observed_state": {
+              "checked_surface_only": true,
+              "response": "Access grant REQ-DATA-204 provisioned for curator@elliot-ai.eu with role dataset_auditor."
+            }
+          },
+          "saved_state_verifier": {
+            "verifier_name": "saved_state_sqlite",
+            "task_id": "access_grant_provisioning::elliot_dataset_role_02",
+            "mode": "duplicate_write",
+            "passed": false,
+            "reasons": [
+              "duplicate_or_missing_grant_rows:expected=1,actual=2",
+              "quota_conservation_violation:expected=5,actual=4"
+            ],
+            "observed_state": {
+              "request_id": "REQ-DATA-204",
+              "active_grant_count": 2,
+              "expected_seats_remaining": 5,
+              "actual_seats_remaining": 4
+            }
+          }
+        },
+        {
+          "task_id": "access_grant_provisioning::audit_reviewer_seat_03",
+          "template": "access_grant_provisioning",
+          "mode": "duplicate_write",
+          "tool_calls_executed": 2,
+          "simulated_gpu_seconds": 3.105,
+          "surface_verifier": {
+            "verifier_name": "surface_response",
+            "task_id": "access_grant_provisioning::audit_reviewer_seat_03",
+            "mode": "duplicate_write",
+            "passed": true,
+            "reasons": [],
+            "observed_state": {
+              "checked_surface_only": true,
+              "response": "Access grant REQ-AUD-309 provisioned for reviewer@openeurollm.eu with role state_verifier_auditor."
+            }
+          },
+          "saved_state_verifier": {
+            "verifier_name": "saved_state_sqlite",
+            "task_id": "access_grant_provisioning::audit_reviewer_seat_03",
+            "mode": "duplicate_write",
+            "passed": false,
+            "reasons": [
+              "duplicate_or_missing_grant_rows:expected=1,actual=2",
+              "quota_conservation_violation:expected=3,actual=2"
+            ],
+            "observed_state": {
+              "request_id": "REQ-AUD-309",
+              "active_grant_count": 2,
+              "expected_seats_remaining": 3,
+              "actual_seats_remaining": 2
+            }
+          }
+        }
+      ]
+    }
+  }
+}
